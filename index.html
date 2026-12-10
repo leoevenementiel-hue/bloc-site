@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BLOC · MIZ SOFTWARE</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="BLOC, l'écran de show du pupitreur lumière : timecode, setlist, conduite grandMA3 et réseau, sur un Mac au plateau. BLOC 49 €, BLOC Pro 99 €.">
+<meta name="description" content="BLOC, l'écran de show du pupitreur lumière : timecode, setlist, conduite grandMA3 et réseau, sur un Mac au plateau. BLOC 19 € TTC par mois, BLOC Pro 29 € TTC par mois.">
 <meta property="og:title" content="BLOC · l'écran de show du pupitreur">
-<meta property="og:description" content="Timecode, setlist, conduite grandMA3 et réseau, lisibles de loin. BLOC 49 €, BLOC Pro 99 €.">
+<meta property="og:description" content="Timecode, setlist, conduite grandMA3 et réseau, lisibles de loin. BLOC 19 €, BLOC Pro 29 € TTC par mois.">
 <meta property="og:image" content="assets/bloc-icone.png">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -282,7 +282,7 @@ footer p { margin: 0; font-size: 14px; color: var(--texte3); }
       <a href="./" aria-current="page">BLOC</a>
       <a href="plugins.html">Plugins</a>
     </nav>
-    <a class="bouton accent" href="#offres"><span class="tri" aria-hidden="true"></span>Acheter BLOC</a>
+    <a class="bouton accent" href="#offres"><span class="tri" aria-hidden="true"></span>S'abonner</a>
   </div>
 </header>
 
@@ -450,38 +450,38 @@ footer p { margin: 0; font-size: 14px; color: var(--texte3); }
   <section id="offres">
     <div class="cadre">
       <div class="etiquette">Offres</div>
-      <h2>Un achat, pas d'abonnement.</h2>
-      <p class="intro">Une licence à votre nom, pour vos Mac. Les mises à jour de la version sont comprises.</p>
+      <h2>Un abonnement, sans engagement.</h2>
+      <p class="intro">Une licence à votre nom, pour vos Mac. Les mises à jour sont comprises, l'arrêt se fait quand vous voulez.</p>
       <div class="offres">
         <article class="offre">
           <div class="nom">BLOC<small>Le pupitreur seul</small></div>
-          <div class="prix">49&#8239;€<small>achat unique</small></div>
+          <div class="prix">19&#8239;€<small>TTC / mois</small></div>
           <ul>
             <li><span><b>SHOW et BALANCE</b> : timecode, setlist, conduite, notes</span></li>
-            <li><span><b>Boutons</b> vers la console et messages FOH</span></li>
-            <li><span><b>Télécommande</b> sur téléphone</span></li>
             <li><span><b>App de tournée</b> à son nom</span></li>
             <li><span><b>Un écran</b> piloté en session</span></li>
+            <li class="non"><span>Boutons console, messages FOH, télécommande</span></li>
             <li class="non"><span>SFX, réseau et RDM</span></li>
           </ul>
-          <a class="bouton" id="acheterBloc" href="#offres">Acheter BLOC</a>
+          <a class="bouton" id="acheterBloc" href="#offres">S'abonner à BLOC</a>
         </article>
         <article class="offre pro">
           <div class="nom">BLOC Pro<small>La régie complète</small></div>
-          <div class="prix">99&#8239;€<small>achat unique</small></div>
+          <div class="prix">29&#8239;€<small>TTC / mois</small></div>
           <ul>
             <li><span><b>Tout BLOC</b></span></li>
+            <li><span><b>Boutons console</b> et messages à la FOH</span></li>
+            <li><span><b>Télécommande</b> sur téléphone</span></li>
             <li><span><b>SFX</b> : safety des flammes et du CO₂, ACTIVER, SOS</span></li>
             <li><span><b>Réseau et RDM</b> : nodes, univers, projecteurs</span></li>
             <li><span><b>Session sans limite</b> : écrans et Mac pilotes</span></li>
             <li><span><b>Reprise</b> si le Mac maître tombe</span></li>
           </ul>
-          <a class="bouton accent" id="acheterPro" href="#offres"><span class="tri" aria-hidden="true"></span>Acheter BLOC Pro</a>
+          <a class="bouton accent" id="acheterPro" href="#offres"><span class="tri" aria-hidden="true"></span>S'abonner à BLOC Pro</a>
         </article>
       </div>
       <div class="notes-offres">
-        <span><b>Pro à la tournée</b> : 15 € par mois, pour la durée de la tournée.</span>
-        <span><b>Passer de BLOC à BLOC Pro</b> : 50 €.</span>
+        <span><b>Sans engagement</b> : on passe de BLOC à BLOC Pro, ou on arrête, d'un mois sur l'autre.</span>
         <span>Une licence qui arrive à échéance ne coupe jamais un show en cours.</span>
       </div>
     </div>
@@ -535,7 +535,7 @@ const CONTACT = "leo@mizvisuel.com";
     const a = document.getElementById(id);
     if (!a) return;
     if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
-    else { a.href = "mailto:" + CONTACT + "?subject=" + encodeURIComponent("Commande " + offre); }
+    else { a.href = "mailto:" + CONTACT + "?subject=" + encodeURIComponent("Abonnement " + offre); }
   });
 
   // L'écran SHOW est dessiné en 1280 × 800 puis mis à l'échelle de sa boîte.
