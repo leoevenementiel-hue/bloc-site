@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BLOC · MIZ SOFTWARE</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="BLOC, l'écran de show du pupitreur lumière : timecode, setlist, conduite grandMA3 et réseau, sur un Mac au plateau. Bêta ouverte sur demande.">
+<meta name="description" content="BLOC, l'écran de show du pupitreur lumière : timecode, setlist, conduite grandMA3 et réseau, sur un Mac au plateau. BLOC 49 €, BLOC Pro 99 €.">
 <meta property="og:title" content="BLOC · l'écran de show du pupitreur">
-<meta property="og:description" content="Timecode, setlist, conduite grandMA3 et réseau, lisibles de loin. Bêta sur demande.">
+<meta property="og:description" content="Timecode, setlist, conduite grandMA3 et réseau, lisibles de loin. BLOC 49 €, BLOC Pro 99 €.">
 <meta property="og:image" content="assets/bloc-icone.png">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -214,6 +214,23 @@ h2 {
 .fiche dd { margin: 6px 0 0; font-size: 17px; }
 .fiche dd small { display: block; color: var(--texte2); font-size: 14px; }
 
+/* ——— Offres ——— */
+.offres { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 8px; }
+.offre { border: 1px solid var(--trait); border-radius: 8px; background: var(--surface); padding: 28px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.offre.pro { border-color: var(--ambre); }
+.offre .nom { font-family: var(--display); font-weight: 800; font-variation-settings: "wdth" 108; font-size: 26px; line-height: 1.1; }
+.offre .nom small { display: block; font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: .12em; color: var(--texte3); text-transform: uppercase; margin-top: 6px; }
+.offre .prix { font-family: var(--mono); font-weight: 700; font-size: 40px; color: var(--texte1); line-height: 1; }
+.offre .prix small { font-size: 14px; font-weight: 500; color: var(--texte2); margin-left: 6px; }
+.offre ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; flex: 1; align-content: start; }
+.offre li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; color: var(--texte2); font-size: 16px; }
+.offre li::before { content: "✓"; color: var(--ok); font-weight: 700; }
+.offre li.non::before { content: "—"; color: var(--texte3); }
+.offre li b { color: var(--texte1); font-weight: 650; }
+.offre .bouton { justify-content: center; }
+.notes-offres { margin-top: 22px; color: var(--texte2); font-size: 15px; display: grid; gap: 6px; }
+.notes-offres b { color: var(--texte1); }
+
 /* ——— Bêta ——— */
 .beta { margin-top: 80px; background: var(--surface); border-top: 1px solid var(--trait); border-bottom: 1px solid var(--trait); }
 .beta .cadre { padding-block: 64px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: start; }
@@ -235,7 +252,7 @@ footer p { margin: 0; font-size: 14px; color: var(--texte3); }
   .modules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .module:nth-child(3n+1) { padding-left: 26px; border-left: 1px solid var(--trait); }
   .module:nth-child(2n+1) { padding-left: 0; border-left: 0; }
-  .duo, .beta .cadre { grid-template-columns: 1fr; }
+  .duo, .beta .cadre, .offres { grid-template-columns: 1fr; }
   .fiche { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fiche div:nth-child(3) { border-left: 0; }
   .fiche div:nth-child(n+3) { border-top: 1px solid var(--trait); }
@@ -265,7 +282,7 @@ footer p { margin: 0; font-size: 14px; color: var(--texte3); }
       <a href="./" aria-current="page">BLOC</a>
       <a href="plugins.html">Plugins</a>
     </nav>
-    <a class="bouton accent" href="#beta"><span class="tri" aria-hidden="true"></span>Demander la bêta</a>
+    <a class="bouton accent" href="#offres"><span class="tri" aria-hidden="true"></span>Acheter BLOC</a>
   </div>
 </header>
 
@@ -276,7 +293,7 @@ footer p { margin: 0; font-size: 14px; color: var(--texte3); }
     <h1>Tout le show <em>sous les yeux</em>, lisible de loin.</h1>
     <p class="chapeau">BLOC affiche au plateau ce dont le pupitreur et l'équipe lumière ont besoin pendant le show : <strong>le timecode, la setlist, la conduite de la console et l'état du réseau</strong>. Il tourne sur un Mac, même un vieux Mac mini en rack, à côté de grandMA3.</p>
     <div class="actions">
-      <a class="bouton accent" href="#beta"><span class="tri" aria-hidden="true"></span>Demander la bêta</a>
+      <a class="bouton accent" href="#offres"><span class="tri" aria-hidden="true"></span>Voir les offres</a>
       <a class="bouton" href="#modules">Voir ce qu'il affiche</a>
     </div>
 
@@ -358,7 +375,7 @@ footer p { margin: 0; font-size: 14px; color: var(--texte3); }
           <p>La séquence sélectionnée sur la console défile à chaque Go, comme dans un tableau grandMA3. Rien à saisir.</p>
         </article>
         <article class="module">
-          <div class="code">Réseau</div>
+          <div class="code">Réseau · Pro</div>
           <h3>Nodes et univers</h3>
           <p>Chaque appareil avec son IP et son ping, chaque univers sACN ou Art-Net en petite case. Un décrochage clignote en rouge.</p>
         </article>
@@ -371,6 +388,21 @@ footer p { margin: 0; font-size: 14px; color: var(--texte3); }
           <div class="code">Blackout</div>
           <h3>Avant le show</h3>
           <p>Écran noir avec le compte à rebours avant le show, le timecode et le nom de l'équipe. Mode BALANCE pour les réglages de l'après-midi.</p>
+        </article>
+        <article class="module">
+          <div class="code">SFX · Pro</div>
+          <h3>La safety des effets</h3>
+          <p>BLOC lit le DMX que la console envoie aux flammes et au CO₂ et affiche SAFETY ACTIVE ou INACTIVE, sans jamais rien leur envoyer.</p>
+        </article>
+        <article class="module">
+          <div class="code">Session · Pro</div>
+          <h3>Plusieurs Mac, un seul show</h3>
+          <p>Le Mac de la FOH pilote l'écran backstage : message, photo, appel, SHOW ou BALANCE. Si un Mac tombe, un autre reprend la session.</p>
+        </article>
+        <article class="module">
+          <div class="code">Festival</div>
+          <h3>Lisible en plein soleil</h3>
+          <p>Un mode clair, fond blanc et texte noir, pour les régies en plein air. Le blackout reste noir.</p>
         </article>
       </div>
     </div>
@@ -408,10 +440,50 @@ footer p { margin: 0; font-size: 14px; color: var(--texte3); }
       <h2>Ce qu'il faut.</h2>
       <dl class="fiche">
         <div><dt>Mac</dt><dd>macOS 12 Monterey ou plus récent<small>Intel et Apple Silicon</small></dd></div>
-        <div><dt>Console</dt><dd>grandMA3, console ou onPC<small>Plugins BlocTC et BlocMsg fournis</small></dd></div>
+        <div><dt>Console</dt><dd>grandMA3, console ou onPC<small>Plugins BlocTC, BlocMsg et BlocSFX fournis</small></dd></div>
         <div><dt>Écrans</dt><dd>Dès 1024 × 640<small>Lisible sur un 15 pouces en rack</small></dd></div>
         <div><dt>Réseau</dt><dd>sACN et Art-Net en écoute<small>BLOC n'envoie rien sans votre action</small></dd></div>
       </dl>
+    </div>
+  </section>
+
+  <section id="offres">
+    <div class="cadre">
+      <div class="etiquette">Offres</div>
+      <h2>Un achat, pas d'abonnement.</h2>
+      <p class="intro">Une licence à votre nom, pour vos Mac. Les mises à jour de la version sont comprises.</p>
+      <div class="offres">
+        <article class="offre">
+          <div class="nom">BLOC<small>Le pupitreur seul</small></div>
+          <div class="prix">49&#8239;€<small>achat unique</small></div>
+          <ul>
+            <li><span><b>SHOW et BALANCE</b> : timecode, setlist, conduite, notes</span></li>
+            <li><span><b>Boutons</b> vers la console et messages FOH</span></li>
+            <li><span><b>Télécommande</b> sur téléphone</span></li>
+            <li><span><b>App de tournée</b> à son nom</span></li>
+            <li><span><b>Un écran</b> piloté en session</span></li>
+            <li class="non"><span>SFX, réseau et RDM</span></li>
+          </ul>
+          <a class="bouton" id="acheterBloc" href="#offres">Acheter BLOC</a>
+        </article>
+        <article class="offre pro">
+          <div class="nom">BLOC Pro<small>La régie complète</small></div>
+          <div class="prix">99&#8239;€<small>achat unique</small></div>
+          <ul>
+            <li><span><b>Tout BLOC</b></span></li>
+            <li><span><b>SFX</b> : safety des flammes et du CO₂, ACTIVER, SOS</span></li>
+            <li><span><b>Réseau et RDM</b> : nodes, univers, projecteurs</span></li>
+            <li><span><b>Session sans limite</b> : écrans et Mac pilotes</span></li>
+            <li><span><b>Reprise</b> si le Mac maître tombe</span></li>
+          </ul>
+          <a class="bouton accent" id="acheterPro" href="#offres"><span class="tri" aria-hidden="true"></span>Acheter BLOC Pro</a>
+        </article>
+      </div>
+      <div class="notes-offres">
+        <span><b>Pro à la tournée</b> : 15 € par mois, pour la durée de la tournée.</span>
+        <span><b>Passer de BLOC à BLOC Pro</b> : 50 €.</span>
+        <span>Une licence qui arrive à échéance ne coupe jamais un show en cours.</span>
+      </div>
     </div>
   </section>
 
@@ -445,6 +517,11 @@ footer p { margin: 0; font-size: 14px; color: var(--texte3); }
 <script>
 // Lien du formulaire Tally : le coller ici une fois le formulaire publié.
 const TALLY = "https://tally.so/r/QoojXp";
+// Liens de paiement (Stripe, SumUp…) : les coller ici. Vides, les boutons
+// ouvrent un mail de commande à MIZ SOFTWARE.
+const ACHAT_BLOC = "";
+const ACHAT_PRO = "";
+const CONTACT = "leo@mizvisuel.com";
 
 (function () {
   const lien = document.getElementById("lienTally");
@@ -453,6 +530,13 @@ const TALLY = "https://tally.so/r/QoojXp";
     document.querySelectorAll('a[href="#beta"].accent').forEach(a => { if (a === lien) { a.href = TALLY; a.target = "_blank"; a.rel = "noopener"; } });
     attente.hidden = true;
   }
+
+  [["acheterBloc", ACHAT_BLOC, "BLOC"], ["acheterPro", ACHAT_PRO, "BLOC Pro"]].forEach(([id, url, offre]) => {
+    const a = document.getElementById(id);
+    if (!a) return;
+    if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+    else { a.href = "mailto:" + CONTACT + "?subject=" + encodeURIComponent("Commande " + offre); }
+  });
 
   // L'écran SHOW est dessiné en 1280 × 800 puis mis à l'échelle de sa boîte.
   const boite = document.getElementById("boite");
