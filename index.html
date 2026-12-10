@@ -222,6 +222,8 @@ h2 {
 .offre .nom small { display: block; font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: .12em; color: var(--texte3); text-transform: uppercase; margin-top: 6px; }
 .offre .prix { font-family: var(--mono); font-weight: 700; font-size: 40px; color: var(--texte1); line-height: 1; }
 .offre .prix small { font-size: 14px; font-weight: 500; color: var(--texte2); margin-left: 6px; }
+.offre .annuel { font-family: var(--mono); font-size: 14px; color: var(--texte2); margin-top: -8px; }
+.offre .postes { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ambre); }
 .offre ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; flex: 1; align-content: start; }
 .offre li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; color: var(--texte2); font-size: 16px; }
 .offre li::before { content: "✓"; color: var(--ok); font-weight: 700; }
@@ -451,11 +453,13 @@ footer p { margin: 0; font-size: 14px; color: var(--texte3); }
     <div class="cadre">
       <div class="etiquette">Offres</div>
       <h2>Un abonnement, sans engagement.</h2>
-      <p class="intro">Une licence à votre nom, pour vos Mac. Les mises à jour sont comprises, l'arrêt se fait quand vous voulez.</p>
+      <p class="intro">Une licence par Mac, à votre nom. Au mois ou à l'année, mises à jour comprises, arrêt quand vous voulez.</p>
       <div class="offres">
         <article class="offre">
           <div class="nom">BLOC<small>Le pupitreur seul</small></div>
           <div class="prix">19&#8239;€<small>TTC / mois</small></div>
+          <div class="annuel">ou 190&#8239;€ TTC / an, 2 mois offerts</div>
+          <div class="postes">1 Mac</div>
           <ul>
             <li><span><b>SHOW et BALANCE</b> : timecode, setlist, conduite, notes</span></li>
             <li><span><b>App de tournée</b> à son nom</span></li>
@@ -468,6 +472,8 @@ footer p { margin: 0; font-size: 14px; color: var(--texte3); }
         <article class="offre pro">
           <div class="nom">BLOC Pro<small>La régie complète</small></div>
           <div class="prix">29&#8239;€<small>TTC / mois</small></div>
+          <div class="annuel">ou 290&#8239;€ TTC / an, 2 mois offerts</div>
+          <div class="postes">Jusqu'à 5 Mac</div>
           <ul>
             <li><span><b>Tout BLOC</b></span></li>
             <li><span><b>Boutons console</b> et messages à la FOH</span></li>
@@ -481,6 +487,7 @@ footer p { margin: 0; font-size: 14px; color: var(--texte3); }
         </article>
       </div>
       <div class="notes-offres">
+        <span><b>Une licence par appareil</b> : BLOC sur 1 Mac, BLOC Pro jusqu'à 5 Mac (show, secours, backstage…).</span>
         <span><b>Sans engagement</b> : on passe de BLOC à BLOC Pro, ou on arrête, d'un mois sur l'autre.</span>
         <span>Une licence qui arrive à échéance ne coupe jamais un show en cours.</span>
       </div>
