@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Plugins grandMA3 · MIZ SOFTWARE</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Les plugins grandMA3 de MIZ SOFTWARE : le Pack Note (fade et delay au tempo) et les plugins BlocTC et BlocMsg fournis avec BLOC.">
+<meta name="description" content="Les plugins grandMA3 de MIZ SOFTWARE : le Pack Note (fade et delay au tempo) et le plugin BLOC fourni avec l'app.">
 <meta property="og:title" content="Plugins grandMA3 · MIZ SOFTWARE">
 <meta property="og:description" content="Fade et delay au tempo, timecode et messages de régie : des plugins grandMA3 prêts à installer.">
 <meta property="og:image" content="assets/miz-note-couverture.png">
@@ -181,19 +181,20 @@ footer p { margin: 0; font-size: 14px; color: var(--texte3); max-width: 70ch; }
         <img class="visuel centre" src="assets/bloc-icone.png" alt="Icône de l'app BLOC" width="512" height="512">
         <div class="corps">
           <div class="marque">Fournis avec BLOC · MIZ SOFTWARE</div>
-          <h2>BlocTC + BlocMsg</h2>
-          <p><b>Les plugins grandMA3 de BLOC.</b> Ils relient ta console à l'écran de show.</p>
+          <h2>Plugin BLOC</h2>
+          <p><b>Le plugin grandMA3 de BLOC.</b> Un seul plugin relie ta console à l'écran de show. Au premier lancement, il prépare le show tout seul.</p>
           <ul class="regles">
-            <li><span><b>BlocTC</b> envoie le timecode de la console à BLOC, avec la source, la cadence et un voyant qui passe au rouge s'il n'est plus confirmé.</span></li>
-            <li><span><b>BlocMsg</b> envoie les messages de la régie : ils s'affichent en grand au plateau, avec la confirmation « Vu » de la FOH.</span></li>
+            <li><span><b>Timecode</b> : le timecode de la console arrive dans BLOC, avec la source, la cadence et un voyant qui passe au rouge s'il n'est plus confirmé.</span></li>
+            <li><span><b>Message</b> : les messages de la régie s'affichent en grand au plateau, avec la confirmation « Vu » de la FOH.</span></li>
+            <li><span><b>Patch</b> : le patch de la console se lit dans BLOC (ID, mode, adresse), mis à jour dès qu'il change.</span></li>
           </ul>
           <dl class="specs">
             <div><dt>Console</dt><dd>grandMA3, console ou onPC</dd></div>
-            <div><dt>Version BlocTC</dt><dd id="versionTC">0.7.1</dd></div>
+            <div><dt>Version du plugin</dt><dd id="versionTC">1.0.0</dd></div>
           </dl>
           <div class="achat">
             <a class="bouton" href="./#beta"><span class="tri" aria-hidden="true"></span>Demander la bêta de BLOC</a>
-            <span class="note-mono">Plugins fournis avec l'app.</span>
+            <span class="note-mono">Plugin fourni avec l'app.</span>
           </div>
         </div>
       </article>
@@ -204,7 +205,7 @@ footer p { margin: 0; font-size: 14px; color: var(--texte3); max-width: 70ch; }
   <div class="aide">
     <div class="cadre">
       <p><b>Une question, une idée de plugin ?</b> Écris-nous : on répond, et les retours de terrain passent en priorité.</p>
-      <a class="bouton" href="mailto:leo@mizvisuel.com">leo@mizvisuel.com</a>
+      <a class="bouton" href="mailto:contact@mizsoftware.com">contact@mizsoftware.com</a>
     </div>
   </div>
 </main>
@@ -229,9 +230,9 @@ const ADDONDESK = "";
   } else {
     lien.classList.remove("accent"); lien.classList.add("inactif"); lien.setAttribute("aria-disabled", "true"); lien.tabIndex = -1;
   }
-  // La version de BlocTC suit version.json (le texte du HTML sert de valeur de repli).
+  // La version du plugin BLOC suit version.json (le texte du HTML sert de valeur de repli).
   fetch("version.json", { cache: "no-store" }).then(r => r.json()).then(v => {
-    if (v && v.plugin_bloctc) document.getElementById("versionTC").textContent = v.plugin_bloctc;
+    if (v && v.plugin_bloc) document.getElementById("versionTC").textContent = v.plugin_bloc;
   }).catch(() => {});
 })();
 </script>

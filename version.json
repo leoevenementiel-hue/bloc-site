@@ -3,11 +3,11 @@
   "build": 1,
   "date": "2026-10-28",
   "minimum_macos": "12.0",
-  "telechargement": "https://github.com/leoevenementiel-hue/bloc-site/releases/latest/download/BLOC.zip",
+  "telechargement": "https://mizsoftware.com/telecharger/",
   "nouveautes": [
     "Première bêta publique",
     "Licence nominative, vérifiée sans Internet"
   ],
-  "plugin_bloctc": "0.7.1",
+  "plugin_bloc": "1.0.0",
   "importante": false
 }
