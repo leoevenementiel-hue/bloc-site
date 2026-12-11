@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Plugins grandMA3 · MIZ SOFTWARE</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Les plugins grandMA3 de MIZ SOFTWARE : le Pack Note (fade et delay au tempo) et le plugin BLOC fourni avec l'app.">
+<meta name="description" content="Les plugins et apps grandMA3 de MIZ SOFTWARE : le Pack Note (fade et delay au tempo), MA3 BACKUP (partage du show entre opérateurs) et le plugin BLOC fourni avec l'app.">
 <meta property="og:title" content="Plugins grandMA3 · MIZ SOFTWARE">
 <meta property="og:description" content="Fade et delay au tempo, timecode et messages de régie : des plugins grandMA3 prêts à installer.">
 <meta property="og:image" content="assets/miz-note-couverture.png">
@@ -105,6 +105,8 @@ section { padding-block: 40px 8px; }
 .specs div:nth-child(odd) { border-left: 0; }
 .specs dt { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: var(--texte3); text-transform: uppercase; }
 .specs dd { margin: 4px 0 0; font-size: 15px; }
+.prix { font-family: var(--mono); font-weight: 700; font-size: 28px; color: var(--texte1); line-height: 1; }
+.prix small { font-size: 13px; font-weight: 500; color: var(--texte2); margin-left: 6px; }
 .achat { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .note-mono { font-family: var(--mono); font-size: 12px; color: var(--texte3); }
 
@@ -171,8 +173,33 @@ footer p { margin: 0; font-size: 14px; color: var(--texte3); max-width: 70ch; }
             <div><dt>Guide</dt><dd>Français et English</dd></div>
           </dl>
           <div class="achat">
-            <a class="bouton accent" id="lienAchat" href="#pack-note"><span class="tri" aria-hidden="true"></span>Acheter sur AddOnDesk</a>
-            <span class="note-mono" id="attenteAchat">Bientôt disponible sur AddOnDesk.</span>
+            <span class="prix">9,99 €</span>
+            <a class="bouton accent" data-achat="miz-note" href="#pack-note"><span class="tri" aria-hidden="true"></span>Acheter</a>
+            <span class="note-mono" data-attente="miz-note">Bientôt disponible.</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="produit" id="ma3-backup">
+        <img class="visuel centre" src="assets/ma3-backup-icone.png" alt="Icône de l'app MA3 BACKUP" width="512" height="512">
+        <div class="corps">
+          <div class="marque">MIZ SOFTWARE · App macOS</div>
+          <h2>MA3 BACKUP</h2>
+          <p><b>Plusieurs opérateurs sur le même show grandMA3 ?</b> MA3 BACKUP échange le fichier à ta place, par un dossier partagé (iCloud Drive, Dropbox…).</p>
+          <ul class="regles">
+            <li><span><b>Publié tout seul</b> : à chaque Backup &gt; Save Show, ta version part dans le dossier partagé.</span></li>
+            <li><span><b>Reçu tout seul</b> : la version de l'autre apparaît dans ta liste de shows, sous un nom à part. Rien n'est jamais écrasé.</span></li>
+            <li><span><b>Alarme</b> quand un autre opérateur ouvre le show en même temps que toi.</span></li>
+            <li><span><b>Équipes et préfixe</b> : une équipe par show, et seuls les shows qui commencent par ton préfixe sont partagés.</span></li>
+          </ul>
+          <dl class="specs">
+            <div><dt>Mac</dt><dd>macOS 13 ou plus, grandMA3 onPC</dd></div>
+            <div><dt>Licence</dt><dd>À vie, un opérateur</dd></div>
+          </dl>
+          <div class="achat">
+            <span class="prix">30 €<small>à vie</small></span>
+            <a class="bouton accent" data-achat="ma3-backup" href="#ma3-backup"><span class="tri" aria-hidden="true"></span>Acheter</a>
+            <span class="note-mono" data-attente="ma3-backup">Bientôt disponible.</span>
           </div>
         </div>
       </article>
@@ -218,18 +245,24 @@ footer p { margin: 0; font-size: 14px; color: var(--texte3); max-width: 70ch; }
 </footer>
 
 <script>
-// Lien de la fiche produit sur AddOnDesk : le coller ici une fois le produit publié.
-const ADDONDESK = "";
+// Liens de paiement Stripe (Payment Links, https://buy.stripe.com/…) : les coller ici.
+// Vide : bouton grisé et « Bientôt disponible ».
+const ACHAT = {
+  "ma3-backup": "",
+  "miz-note": "",
+};
 
 (function () {
-  const lien = document.getElementById("lienAchat");
-  const attente = document.getElementById("attenteAchat");
-  if (ADDONDESK) {
-    lien.href = ADDONDESK; lien.target = "_blank"; lien.rel = "noopener";
-    attente.hidden = true;
-  } else {
-    lien.classList.remove("accent"); lien.classList.add("inactif"); lien.setAttribute("aria-disabled", "true"); lien.tabIndex = -1;
-  }
+  document.querySelectorAll("[data-achat]").forEach(lien => {
+    const produit = lien.dataset.achat;
+    const attente = document.querySelector('[data-attente="' + produit + '"]');
+    if (ACHAT[produit]) {
+      lien.href = ACHAT[produit];
+      if (attente) attente.hidden = true;
+    } else {
+      lien.classList.remove("accent"); lien.classList.add("inactif"); lien.setAttribute("aria-disabled", "true"); lien.tabIndex = -1;
+    }
+  });
   // La version du plugin BLOC suit version.json (le texte du HTML sert de valeur de repli).
   fetch("version.json", { cache: "no-store" }).then(r => r.json()).then(v => {
     if (v && v.plugin_bloc) document.getElementById("versionTC").textContent = v.plugin_bloc;
