@@ -9,3 +9,5 @@ Site MIZ SOFTWARE : présentation de BLOC et page Plugins, publié par GitHub Pa
 - Offres (section `#offres`) : BLOC 9 € TTC / mois, BLOC Pro 19 € TTC / mois (90 € et 190 € à l'année). Coller les liens de paiement dans `const ACHAT_BLOC` et `const ACHAT_PRO` en bas de `index.html` ; vides, les boutons ouvrent un mail de commande à `leo@mizvisuel.com`. BLOC ouvre `#offres` depuis « Pour en acheter une » et « Passer à BLOC Pro ».
 
 Aucune image d'artiste ni de tournée réelle dans ce dépôt : l'écran SHOW est reconstitué avec la tournée de démonstration.
+- Adresse : **https://mizsoftware.com** (fichier `CNAME`, GitHub Pages ; DNS chez Cloudflare). L'ancienne adresse github.io y renvoie toute seule.
+- `telecharger/` : lien stable du téléchargement (mails, site), qui renvoie vers le zip de la dernière release.
