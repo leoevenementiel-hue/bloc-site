@@ -240,6 +240,20 @@ h2 {
 .beta ol li { counter-increment: etape; display: grid; grid-template-columns: 44px 1fr; gap: 12px; color: var(--texte2); }
 .beta ol li::before { content: counter(etape, decimal-leading-zero); font-family: var(--mono); font-weight: 700; color: var(--ambre); }
 .beta ol b { color: var(--texte1); }
+.demande { display: grid; gap: 12px; }
+.demande .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.demande label { display: grid; gap: 6px; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--texte3); }
+.demande label small { text-transform: none; letter-spacing: 0; }
+.demande input, .demande textarea {
+  font: inherit; font-size: 15px; color: var(--texte1); background: var(--fond, #000); border: 1px solid var(--trait);
+  border-radius: 6px; padding: 10px 12px; width: 100%; box-sizing: border-box;
+}
+.demande input:focus, .demande textarea:focus { outline: none; border-color: var(--ambre); }
+.demande textarea { min-height: 84px; resize: vertical; }
+.demande button { justify-self: start; cursor: pointer; font: inherit; }
+.demande .retour { margin: 0; font-size: 14px; color: var(--texte2); }
+.demande .retour.erreur { color: #E5484D; }
+@media (max-width: 600px) { .demande .deux { grid-template-columns: 1fr; } }
 .encart { border: 1px solid var(--trait); background: var(--noir); border-radius: 8px; padding: 26px; display: grid; gap: 16px; }
 .encart p { margin: 0; color: var(--texte2); font-size: 15px; }
 .encart .bouton { justify-content: center; }
@@ -501,14 +515,29 @@ footer p { margin: 0; font-size: 14px; color: var(--texte3); }
         <h2>La bêta est gratuite, sur demande.</h2>
         <ol>
           <li><span><b>Vous remplissez le formulaire</b> : votre métier, votre console, votre tournée ou votre salle.</span></li>
-          <li><span><b>On vous écrit</b> avec BLOC, les plugins grandMA3 et votre clé de licence à votre nom.</span></li>
+          <li><span><b>On valide votre demande</b> et vous recevez par mail BLOC, les plugins grandMA3 et votre clé à votre nom.</span></li>
           <li><span><b>Vous l'utilisez en show</b> et vous nous dites ce qui manque. Une licence qui arrive à échéance ne coupe jamais un show en cours.</span></li>
         </ol>
       </div>
       <div class="encart">
         <p>Places limitées pendant la bêta. Les retours de terrain passent en priorité.</p>
-        <a class="bouton accent" id="lienTally" href="#beta"><span class="tri" aria-hidden="true"></span>Demander la bêta</a>
-        <span class="attente" id="attenteTally">Le formulaire ouvre très bientôt.</span>
+        <form class="demande" id="demande" hidden>
+          <div class="deux">
+            <label>Nom<input name="nom" autocomplete="name" required maxlength="120"></label>
+            <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+          </div>
+          <div class="deux">
+            <label>Métier<input name="metier" placeholder="pupitreur, régisseur…" maxlength="80"></label>
+            <label>Console<input name="console" placeholder="grandMA3, onPC…" maxlength="80"></label>
+          </div>
+          <label>Tournée ou salle<input name="tournee" maxlength="120"></label>
+          <label>Téléphone <small>facultatif, pour le groupe WhatsApp des testeurs</small><input name="telephone" type="tel" autocomplete="tel" maxlength="40"></label>
+          <label>Ce que vous attendez de BLOC<textarea name="pourquoi" maxlength="1000"></textarea></label>
+          <div id="turnstile"></div>
+          <button class="bouton accent" type="submit"><span class="tri" aria-hidden="true"></span>Demander la bêta</button>
+          <p class="retour" id="retourDemande" role="status"></p>
+        </form>
+        <span class="attente" id="attenteDemande">Le formulaire ouvre très bientôt.</span>
       </div>
     </div>
   </div>
@@ -522,8 +551,10 @@ footer p { margin: 0; font-size: 14px; color: var(--texte3); }
 </footer>
 
 <script>
-// Lien du formulaire Tally : le coller ici une fois le formulaire publié.
-const TALLY = "https://tally.so/r/QoojXp";
+// Formulaire de demande de bêta : le serveur de licences, et la clé de site
+// Turnstile (Cloudflare, anti-robot, publique). Vide : « ouvre très bientôt ».
+const SERVEUR = "https://bloc-licences.mizvisuel.workers.dev";
+const TURNSTILE = "";
 // Liens de paiement (Stripe, SumUp…) : les coller ici. Vides, les boutons
 // ouvrent un mail de commande à MIZ SOFTWARE.
 const ACHAT_BLOC = "";
@@ -531,11 +562,35 @@ const ACHAT_PRO = "";
 const CONTACT = "leo@mizvisuel.com";
 
 (function () {
-  const lien = document.getElementById("lienTally");
-  const attente = document.getElementById("attenteTally");
-  if (TALLY) {
-    document.querySelectorAll('a[href="#beta"].accent').forEach(a => { if (a === lien) { a.href = TALLY; a.target = "_blank"; a.rel = "noopener"; } });
-    attente.hidden = true;
+  const formulaire = document.getElementById("demande");
+  const retour = document.getElementById("retourDemande");
+  if (TURNSTILE) {
+    formulaire.hidden = false;
+    document.getElementById("attenteDemande").hidden = true;
+    const s = document.createElement("script");
+    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=turnstilePret";
+    s.async = true;
+    window.turnstilePret = () => turnstile.render("#turnstile", { sitekey: TURNSTILE, theme: "dark" });
+    document.head.appendChild(s);
+    formulaire.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const bouton = formulaire.querySelector("button");
+      bouton.disabled = true;
+      retour.className = "retour";
+      retour.textContent = "Envoi…";
+      try {
+        const r = await fetch(SERVEUR + "/demande", { method: "POST", body: new FormData(formulaire) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(j.erreur || "Envoi impossible, réessayez");
+        formulaire.querySelectorAll("input, textarea").forEach(c => c.disabled = true);
+        retour.textContent = "Demande reçue. Vous recevrez un mail dès qu'elle est validée.";
+      } catch (err) {
+        retour.className = "retour erreur";
+        retour.textContent = err.message === "Failed to fetch" ? "Serveur injoignable, réessayez" : err.message;
+        bouton.disabled = false;
+        if (window.turnstile) turnstile.reset("#turnstile");
+      }
+    });
   }
 
   [["acheterBloc", ACHAT_BLOC, "BLOC"], ["acheterPro", ACHAT_PRO, "BLOC Pro"]].forEach(([id, url, offre]) => {
